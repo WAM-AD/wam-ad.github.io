@@ -223,6 +223,8 @@ th, td {
 
 th { font-weight: 700; }
 
+td:first-child { white-space: nowrap; }
+
 .organizers {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -266,6 +268,87 @@ th { font-weight: 700; }
   font-size: 1.05rem;
 }
 
+.speakers {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.speaker {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-areas: "photo head" "photo body";
+  grid-template-rows: auto 1fr;
+  column-gap: 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 0.85rem;
+  background: #fff;
+}
+
+.speaker-photo {
+  grid-area: photo;
+  width: 128px;
+  height: 160px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 6px;
+}
+
+.speaker-head { grid-area: head; }
+
+.speaker-head h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.speaker-head p {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.speaker-body { grid-area: body; }
+
+.speaker-bio {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.speaker-talk {
+  margin: 0.7rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--divider);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.speaker-talk small {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--theme);
+}
+
+.speaker-talk .tbd { color: var(--muted); }
+
+.speaker-abstract {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.speaker-abstract summary {
+  width: max-content;
+  cursor: pointer;
+  color: var(--theme);
+}
+
+.speaker-abstract p { margin: 0.4rem 0 0; }
+
 footer {
   background: var(--footer-bg);
   color: var(--footer-text);
@@ -280,4 +363,14 @@ footer a { color: #fff; }
   .organizers { grid-template-columns: 1fr; }
   .dates { grid-template-columns: 1fr; row-gap: 0.1rem; }
   .dates dd { margin-bottom: 0.55rem; }
+  table { font-size: 0.85rem; }
+  th, td { padding: 0.55rem 0.35rem; }
+  td:first-child { white-space: normal; }
+  .speaker {
+    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-areas: "photo head" "body body";
+    align-items: center;
+  }
+  .speaker-photo { width: 84px; height: 105px; }
+  .speaker-body { margin-top: 0.2rem; }
 }
